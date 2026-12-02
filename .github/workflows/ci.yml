@@ -36,12 +36,19 @@ jobs:
           done < <(git ls-files '*.json')
           for package in \
             skills/anti-ui-slop \
-            plugins/claude-directory/skills/anti-ui-slop \
             plugins/openai-directory/uizze/skills/anti-ui-slop \
             plugins/cursor-agent/skills/anti-ui-slop; do
             (cd "$package" && sha256sum --check CHECKSUMS.sha256)
             diff --brief --recursive skills/anti-ui-slop "$package"
           done
+          # The Claude directory accepts only text files and a Read/Glob/Grep tool grant from
+          # unverified publishers, so its copy drops the checksums, the optional Node helpers and
+          # WebFetch. Every other byte must match the published skill.
+          claude_skill=plugins/claude-directory/skills/anti-ui-slop
+          test ! -e "$claude_skill/CHECKSUMS.sha256"
+          test ! -e "$claude_skill/scripts"
+          diff --brief --recursive --exclude=CHECKSUMS.sha256 --exclude=scripts --exclude=SKILL.md skills/anti-ui-slop "$claude_skill"
+          diff <(sed 's/^allowed-tools: Read, Glob, Grep, WebFetch$/allowed-tools: Read, Glob, Grep/' skills/anti-ui-slop/SKILL.md) "$claude_skill/SKILL.md"
           (cd skills/ui-design && sha256sum --check CHECKSUMS.sha256)
           for skill in anti-ui-slop image-to-ui ui-design ui-radar uizze-ui; do
             test -s "skills/$skill/SKILL.md"
