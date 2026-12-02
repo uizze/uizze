@@ -28,7 +28,11 @@ Use `/mcp` to authenticate the Uizze connection.
 
 The free skill includes its playbooks and licensing notices. It works without an account or MCP connection. The optional paid MCP uses the same Uizze account and service as the ChatGPT plugin. Complete the host’s native OAuth connection when prompted.
 
-The MCP exposes `find_ui_references` and `find_ui_materials`. The skill’s finish gate uses the agent’s local inspection and rendering capabilities. No hosted review tool is included.
+The MCP exposes `find_ui_references`, `find_ui_materials` and `get_ui_flow`. The skill’s finish gate uses the agent’s local inspection and rendering capabilities. No hosted review tool is included.
+
+## What is sent
+
+The skill runs inside your agent. It may open Uizze’s free public catalogue on uizze.com, which sends your search words like any web visit. When you connect the Uizze MCP and sign in, your agent sends each UI question and its search options to `https://uizze.com/mcp` and receives references and materials. The tools take text only and have no file upload. See the [privacy policy](https://uizze.com/privacy).
 
 [Uizze](https://uizze.com/ai-ui-slop) · [Setup](https://uizze.com/docs) · [Support](https://uizze.com/contact) · [Privacy](https://uizze.com/privacy) · [Terms](https://uizze.com/terms)
 
