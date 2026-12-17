@@ -49,14 +49,8 @@ Declare `platform: "web"`, `"ios"` or `"android"` according to the implemented s
 
 An `interaction` check needs an image and nonempty `steps`. A `motion` check needs a saved video and `steps`; watch it at normal speed and inspect the relevant transitions. Record `status: "blocked"` or `"fail"` and the reason in `observed` when verification cannot complete.
 
-## Check integrity when execution is available
+## Check integrity by hand
 
-If the host permits local Node execution, run the bundled helper using its actual installed path:
+This edition ships no helper script. Check the receipt yourself: every linked file exists and its hash still matches, every declared check has its evidence, no issue is left unresolved, no placeholder stands in for media, and every motion claim is backed by a video rather than stills. Report that automated integrity validation did not run.
 
-```sh
-node /path/to/installed-skill/scripts/verify-visual-evidence.mjs /path/to/visual-evidence.json
-```
-
-It reads local files only. It rejects missing/stale files, incomplete declared checks, unresolved issues, non-media placeholders and motion claims backed only by stills. It does not execute project code, install dependencies, upload evidence, judge aesthetics, or prove that the agent inspected the pixels. If execution is unavailable, retain the same receipt and inspect the links manually; report that integrity validation did not run.
-
-Later source/style/asset or target changes invalidate affected checks. Re-render, reinspect, then update the hashes; changing a hash alone is not revalidation. A passing script is evidence integrity, never a substitute for the visual comparison. In the handoff, link the receipt and relevant captures, state the covered states/sizes, and name remaining limitations. Do not claim a complete visual pass while required evidence is blocked or missing.
+Later source/style/asset or target changes invalidate affected checks. Re-render, reinspect, then update the hashes; changing a hash alone is not revalidation. An intact receipt is evidence integrity, never a substitute for the visual comparison. In the handoff, link the receipt and relevant captures, state the covered states/sizes, and name remaining limitations. Do not claim a complete visual pass while required evidence is blocked or missing.
