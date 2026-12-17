@@ -2,7 +2,7 @@
 
 Use this when the finish loop needs a critic. The critic runs in a fresh subagent or a second model and did not write the code; the agent that built the screen anchors on what it produced and grades itself generously.
 
-Give the critic: the contract (audience, primary task, required states, accent, radius scale, icon set, chosen direction); the captures at desktop and phone width, taken after fonts and images loaded; the comparison target, either the chosen Uizze reference with its `context` (text, patterns, elements, `visibleState`, `note`, `sourceUrl`) or the user's supplied image; the output of `scripts/count-finish.mjs` on the changed files; and the list of differences already fixed in earlier rounds.
+Give the critic: the contract (audience, primary task, required states, accent, radius scale, icon set, chosen direction); the captures at desktop and phone width, taken after fonts and images loaded; the comparison target, either the chosen Uizze reference with its `context` (text, patterns, elements, `visibleState`, `note`, `sourceUrl`) or the user's supplied image; the finish counts on the changed files; and the list of differences already fixed in earlier rounds.
 
 ## What the critic does
 
@@ -22,7 +22,7 @@ Exactly one finding, or "nothing material":
 - the evidence: what the capture shows against what the contract or target says;
 - the smallest fix.
 
-No score, no praise, no list of minor items. Do not repeat a difference already in the fixed list unless it regressed. Do not judge against your own taste, invent backend behavior, or add requirements the contract does not state. A count from `count-finish.mjs` above its target is evidence, not the finding by itself; say what it costs the user.
+No score, no praise, no list of minor items. Do not repeat a difference already in the fixed list unless it regressed. Do not judge against your own taste, invent backend behavior, or add requirements the contract does not state. A finish count above its target is evidence, not the finding by itself; say what it costs the user.
 
 ## What the builder does with it
 

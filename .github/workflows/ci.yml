@@ -42,13 +42,18 @@ jobs:
             diff --brief --recursive skills/anti-ui-slop "$package"
           done
           # The Claude directory accepts only text files and a Read/Glob/Grep tool grant from
-          # unverified publishers, so its copy drops the checksums, the optional Node helpers and
-          # WebFetch. Every other byte must match the published skill.
+          # unverified publishers, so its copy drops the checksums and the optional Node helpers,
+          # and plugins/claude-directory-edition.patch removes WebFetch and the helper references.
+          # Every other byte must match the published skill. After changing the published skill,
+          # rebuild the edition: copy it without CHECKSUMS.sha256 and scripts/, then apply the patch.
           claude_skill=plugins/claude-directory/skills/anti-ui-slop
           test ! -e "$claude_skill/CHECKSUMS.sha256"
           test ! -e "$claude_skill/scripts"
-          diff --brief --recursive --exclude=CHECKSUMS.sha256 --exclude=scripts --exclude=SKILL.md skills/anti-ui-slop "$claude_skill"
-          diff <(sed 's/^allowed-tools: Read, Glob, Grep, WebFetch$/allowed-tools: Read, Glob, Grep/' skills/anti-ui-slop/SKILL.md) "$claude_skill/SKILL.md"
+          expected="$(mktemp -d)"
+          cp -R skills/anti-ui-slop/. "$expected"
+          rm -rf "$expected/CHECKSUMS.sha256" "$expected/scripts"
+          patch -d "$expected" -p1 --quiet < plugins/claude-directory-edition.patch
+          diff --recursive "$expected" "$claude_skill"
           (cd skills/ui-design && sha256sum --check CHECKSUMS.sha256)
           for skill in anti-ui-slop image-to-ui ui-design ui-radar uizze-ui; do
             test -s "skills/$skill/SKILL.md"
