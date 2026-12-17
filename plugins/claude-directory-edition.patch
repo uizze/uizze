@@ -1,0 +1,81 @@
+diff -ruN a/MODIFICATIONS.md b/MODIFICATIONS.md
+--- a/MODIFICATIONS.md
++++ b/MODIFICATIONS.md
+@@ -21,3 +21,5 @@
+ October 30, 2026, discovery follow-up: document optional app/component/screen/flow filters and snapshot-bound search pagination over a bounded ranked candidate set. Component filters use actual screen annotations, not inferred visual similarity. Agents can read relevant Pack material and choose an explicitly requested Overdrive enhancement without a separate confirmation round; existing project authority and consequential-action permissions remain intact.
+ 
+ Uizze-authored visual verification adds a local receipt and optional Node integrity helper. It checks saved artifacts, declared coverage and source hashes, not aesthetics or the truth of claimed inspection. No network, automatic execution, dependency installation, engine, hook or background service is introduced. Gather relevant evidence before generating a new UI target; preserve supplied approved targets and bounded verification.
++
++December 17, 2026, Claude directory edition: the helper scripts (count-finish.mjs and verify-visual-evidence.mjs) are not shipped, because the directory accepts only text, JSON, YAML and images from unverified organizations. Their references now describe the same finish counts and receipt checks done by hand.
+diff -ruN a/SKILL.md b/SKILL.md
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -2,7 +2,7 @@
+ name: anti-ui-slop
+ description: Stop coding agents from shipping generic UI. Use UIZZE's 800,000+ real web and iOS screens to build product-specific interfaces, define a design contract, cover required states, and run a hard finish gate. Use when designing, implementing, redesigning, critiquing, or pre-ship reviewing a web or iOS interface in Codex, Claude Code, Cursor, Copilot, or another coding agent. Trigger with "anti-ui-slop", "stop UI slop", "ground this UI in real screens", or "run the UI finish gate".
+ license: Apache-2.0; see LICENSE and NOTICE for attribution
+-allowed-tools: Read, Glob, Grep, WebFetch
++allowed-tools: Read, Glob, Grep
+ metadata:
+   version: "1.4.0"
+   author: "UIZZE <business@uizze.com>"
+@@ -29,7 +29,7 @@
+ 1. **Contract:** write down the audience, the primary task, this category's default page and its predictable opposite. Choosing the opposite is still a rut, so name what this product does that neither one shows. When the Uizze MCP is connected, fetch one real screen of this kind and keep it as the comparison target for step 5.
+ 2. **Show the product in the default view:** the first screen should prove the product's own idea without a click. Never invent customers, testimonials, statistics or capabilities.
+ 3. **Build the real states:** loading, empty, error and success where they exist. Keep destructive actions quiet until they are needed. Long values such as email addresses must stay readable on a phone.
+-4. **Count before you finish:** 1 accent hue, every corner radius from one stated scale, 0 emoji in UI chrome, 0 gradients without a brand reason, 0 duplicate labels for one intent, 0 inert controls, every data view with loading, empty and error states. Run `node <skill>/scripts/count-finish.mjs --radius <scale> <changed files>` when Node is available and feed its output to the critique; a failed count is a fix, not a judgment call.
++4. **Count before you finish:** 1 accent hue, every corner radius from one stated scale, 0 emoji in UI chrome, 0 gradients without a brand reason, 0 duplicate labels for one intent, 0 inert controls, every data view with loading, empty and error states. Count them in the changed files and give the counts to the critique; a failed count is a fix, not a judgment call.
+ 5. **Critique in a separate context, fix one thing, stop at three:** render desktop and phone width (headless Chrome will not lay out below about 500px with `--window-size` and crops instead, so load the page in a 390px-wide iframe). Then run [the critique round](references/uizze-critique.md): a fresh subagent or a second model, given the contract, the render and the comparison target, names the single highest-impact difference. Fix that one thing, render again, at most three rounds, and keep the best candidate rather than the last. Do not grade your own render: the agent that wrote the code anchors on what it produced.
+ 
+ Skip what you cannot use: no image tool means no image target, and a task that allows no extra files means no receipt. Say what you skipped in the handoff.
+@@ -96,7 +96,7 @@
+ 
+ Build the requested scope and exercise its important states. Render the real result at representative desktop/mobile sizes or native device classes, including the user's reported failing size.
+ 
+-Critique in a separate context using [the critique round](references/uizze-critique.md): a fresh subagent or a second model, given the contract, the captures and the chosen direction or supplied reference, names the single highest-impact difference. The agent that wrote the code does not grade its own render. Fix that one thing, render again, and stop after three rounds or when the critic finds nothing material; keep the best candidate rather than the last. Count the finish checks rather than judge them with `scripts/count-finish.mjs`: inert controls, missing loading, empty and error states, raw colours or radii outside the contract, default decoration, duplicate labels; check contrast and focus in the render. If a bounded pass cannot resolve an issue, report it instead of claiming a pass. When rendering is unavailable, distinguish code checks from visual verification.
++Critique in a separate context using [the critique round](references/uizze-critique.md): a fresh subagent or a second model, given the contract, the captures and the chosen direction or supplied reference, names the single highest-impact difference. The agent that wrote the code does not grade its own render. Fix that one thing, render again, and stop after three rounds or when the critic finds nothing material; keep the best candidate rather than the last. Count the finish checks rather than judge them: inert controls, missing loading, empty and error states, raw colours or radii outside the contract, default decoration, duplicate labels; check contrast and focus in the render. If a bounded pass cannot resolve an issue, report it instead of claiming a pass. When rendering is unavailable, distinguish code checks from visual verification.
+ 
+ Save the actual captures, tested states and source hashes using [visual verification](references/uizze-visual-verification.md). Its optional local integrity check rejects missing or stale evidence; it does not judge aesthetics or replace inspection. Link the receipt in the handoff and keep blocked checks explicit.
+ 
+diff -ruN a/references/uizze-critique.md b/references/uizze-critique.md
+--- a/references/uizze-critique.md
++++ b/references/uizze-critique.md
+@@ -2,7 +2,7 @@
+ 
+ Use this when the finish loop needs a critic. The critic runs in a fresh subagent or a second model and did not write the code; the agent that built the screen anchors on what it produced and grades itself generously.
+ 
+-Give the critic: the contract (audience, primary task, required states, accent, radius scale, icon set, chosen direction); the captures at desktop and phone width, taken after fonts and images loaded; the comparison target, either the chosen Uizze reference with its `context` (text, patterns, elements, `visibleState`, `note`, `sourceUrl`) or the user's supplied image; the output of `scripts/count-finish.mjs` on the changed files; and the list of differences already fixed in earlier rounds.
++Give the critic: the contract (audience, primary task, required states, accent, radius scale, icon set, chosen direction); the captures at desktop and phone width, taken after fonts and images loaded; the comparison target, either the chosen Uizze reference with its `context` (text, patterns, elements, `visibleState`, `note`, `sourceUrl`) or the user's supplied image; the finish counts on the changed files; and the list of differences already fixed in earlier rounds.
+ 
+ ## What the critic does
+ 
+@@ -22,7 +22,7 @@
+ - the evidence: what the capture shows against what the contract or target says;
+ - the smallest fix.
+ 
+-No score, no praise, no list of minor items. Do not repeat a difference already in the fixed list unless it regressed. Do not judge against your own taste, invent backend behavior, or add requirements the contract does not state. A count from `count-finish.mjs` above its target is evidence, not the finding by itself; say what it costs the user.
++No score, no praise, no list of minor items. Do not repeat a difference already in the fixed list unless it regressed. Do not judge against your own taste, invent backend behavior, or add requirements the contract does not state. A finish count above its target is evidence, not the finding by itself; say what it costs the user.
+ 
+ ## What the builder does with it
+ 
+diff -ruN a/references/uizze-visual-verification.md b/references/uizze-visual-verification.md
+--- a/references/uizze-visual-verification.md
++++ b/references/uizze-visual-verification.md
+@@ -49,14 +49,8 @@
+ 
+ An `interaction` check needs an image and nonempty `steps`. A `motion` check needs a saved video and `steps`; watch it at normal speed and inspect the relevant transitions. Record `status: "blocked"` or `"fail"` and the reason in `observed` when verification cannot complete.
+ 
+-## Check integrity when execution is available
++## Check integrity by hand
+ 
+-If the host permits local Node execution, run the bundled helper using its actual installed path:
++This edition ships no helper script. Check the receipt yourself: every linked file exists and its hash still matches, every declared check has its evidence, no issue is left unresolved, no placeholder stands in for media, and every motion claim is backed by a video rather than stills. Report that automated integrity validation did not run.
+ 
+-```sh
+-node /path/to/installed-skill/scripts/verify-visual-evidence.mjs /path/to/visual-evidence.json
+-```
+-
+-It reads local files only. It rejects missing/stale files, incomplete declared checks, unresolved issues, non-media placeholders and motion claims backed only by stills. It does not execute project code, install dependencies, upload evidence, judge aesthetics, or prove that the agent inspected the pixels. If execution is unavailable, retain the same receipt and inspect the links manually; report that integrity validation did not run.
+-
+-Later source/style/asset or target changes invalidate affected checks. Re-render, reinspect, then update the hashes; changing a hash alone is not revalidation. A passing script is evidence integrity, never a substitute for the visual comparison. In the handoff, link the receipt and relevant captures, state the covered states/sizes, and name remaining limitations. Do not claim a complete visual pass while required evidence is blocked or missing.
++Later source/style/asset or target changes invalidate affected checks. Re-render, reinspect, then update the hashes; changing a hash alone is not revalidation. An intact receipt is evidence integrity, never a substitute for the visual comparison. In the handoff, link the receipt and relevant captures, state the covered states/sizes, and name remaining limitations. Do not claim a complete visual pass while required evidence is blocked or missing.
