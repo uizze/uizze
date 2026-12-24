@@ -37,8 +37,7 @@ Uizze banner and full toolkit description. Local UI/UX work does not require a
 Uizze account; connected Uizze resources require paid access.
 
 The directory route is `https://skills.sh/uizze/uizze/uizze-ui`. Indexing,
-audits, and detail-page rendering are external states. The public-source
-installation check runs every Monday at 09:17 UTC and when the package changes.
+audits, and detail-page rendering are external states.
 
 ## GitHub-native Image to UI
 
